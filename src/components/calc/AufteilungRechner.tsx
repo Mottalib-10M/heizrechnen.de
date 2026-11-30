@@ -39,8 +39,8 @@ export default function AufteilungRechner({ lang = 'de', methodHref }: Props) {
     <div className={rahmen} data-chrome>
       <div className="srg h-1.5" aria-hidden="true" />
       <div className={raster}>
-        <form onSubmit={(e) => e.preventDefault()} className="space-y-5">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+        <form onSubmit={(e) => e.preventDefault()} className="space-y-5 lg:sticky lg:top-20">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4">
             <SelectField id="au-b" label={tx(lang, 'Brennstoff', 'Fuel')} value={stoff} onChange={setStoff} options={[{ value: 'gas', label: tx(lang, 'Erdgas', 'Natural gas') }, { value: 'oel', label: tx(lang, 'Heizöl', 'Heating oil') }]} />
             <NumberField id="au-q" label={tx(lang, 'Verbrauch der Wohnung im Jahr', 'Used by the flat a year')} value={menge} onChange={setMenge} unit={einheit} max={500000} lang={lang} />
           </div>
@@ -50,7 +50,7 @@ export default function AufteilungRechner({ lang = 'de', methodHref }: Props) {
           </div>
           <details className="rounded-lg border border-navy-200 p-3">
             <summary className="cursor-pointer text-sm font-medium text-navy-800">{tx(lang, 'Sonderfälle', 'Special cases')}</summary>
-            <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-4">
+            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4">
               <SelectField id="au-x" label={tx(lang, 'Denkmal, Anschlusszwang oder Milieuschutz', 'Listed, compulsory connection or conservation area')} value={ein} onChange={setEin} options={janein(lang)} />
               <SelectField id="au-nw" label={tx(lang, 'Gewerbe statt Wohnung', 'Commercial, not residential')} value={nw} onChange={setNw} options={janein(lang)} />
               <SelectField id="au-n" label={tx(lang, 'Gas- oder Ölheizung neu nach dem 29.07.2026', 'Gas or oil boiler installed after 29 July 2026')} value={neu} onChange={setNeu} options={janein(lang)} help={tx(lang, 'gilt ab 2028', 'from 2028')} />

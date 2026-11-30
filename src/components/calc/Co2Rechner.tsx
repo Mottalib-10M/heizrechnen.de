@@ -44,8 +44,8 @@ export default function Co2Rechner({ lang = 'de', methodHref, preset = {} }: Pro
     <div className={rahmen} data-chrome>
       <div className="srg h-1.5" aria-hidden="true" />
       <div className={raster}>
-        <form onSubmit={(e) => e.preventDefault()} className="space-y-5">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+        <form onSubmit={(e) => e.preventDefault()} className="space-y-5 lg:sticky lg:top-20">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4">
             <SelectField id="co-b" label={tx(lang, 'Brennstoff', 'Fuel')} value={stoff} onChange={wechsel} options={[{ value: 'gas', label: tx(lang, 'Erdgas', 'Natural gas') }, { value: 'oel', label: tx(lang, 'Heizöl', 'Heating oil') }, { value: 'fluessiggas', label: tx(lang, 'Flüssiggas', 'LPG') }]} />
             <NumberField id="co-q" label={tx(lang, 'Verbrauch im Jahr', 'Used a year')} value={menge} onChange={setMenge} unit={einheit} max={500000} lang={lang} help={s === 'gas' ? tx(lang, 'kWh laut Gasrechnung', 'kWh on the gas bill') : undefined} />
           </div>

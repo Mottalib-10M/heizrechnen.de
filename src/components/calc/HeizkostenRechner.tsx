@@ -80,12 +80,12 @@ export default function HeizkostenRechner({ lang = 'de', methodHref, preset = {}
     <div className={rahmen} data-chrome>
       <div className="srg h-1.5" aria-hidden="true" />
       <div className={raster}>
-        <form onSubmit={(e) => e.preventDefault()} className="space-y-5">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+        <form onSubmit={(e) => e.preventDefault()} className="space-y-5 lg:sticky lg:top-20">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4">
             <SelectField id="hk-l" label={tx(lang, 'Bundesland', 'Federal state')} value={land} onChange={setLand} options={landOpt(lang)} />
             <SelectField id="hk-h" label={tx(lang, 'Heizung heute', 'Current heating')} value={heute} onChange={setHeute} options={heuteOpt(lang)} />
           </div>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4">
             <NumberField id="hk-m" label={tx(lang, 'Wohnfläche', 'Living space')} value={flaeche} onChange={setFlaeche} unit="m²" max={2000} lang={lang} />
             <SelectField id="hk-e" label={tx(lang, 'Effizienzklasse', 'Efficiency class')} value={klasse} onChange={setKlasse} options={klasseOpt(lang)} />
           </div>
@@ -95,7 +95,7 @@ export default function HeizkostenRechner({ lang = 'de', methodHref, preset = {}
           </div>
           <details className="rounded-lg border border-navy-200 p-3">
             <summary className="cursor-pointer text-sm font-medium text-navy-800">{tx(lang, 'Preise und Wärmepumpe', 'Prices and heat pump')}</summary>
-            <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-4">
+            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4">
               <NumberField id="hk-gp" label={tx(lang, 'Gaspreis', 'Gas price')} value={gas} onChange={setGas} unit="ct/kWh" decimals={2} max={60} lang={lang} />
               <SelectField id="hk-op" label={tx(lang, 'Heizölpreis', 'Heating oil price')} value={oel} onChange={setOel} options={oelOpt(lang)} />
               <SelectField id="hk-st" label={tx(lang, 'Strom für die Wärmepumpe', 'Electricity for the heat pump')} value={strom} onChange={setStrom} options={wpStromOpt(lang)} />

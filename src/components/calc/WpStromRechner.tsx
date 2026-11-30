@@ -47,16 +47,16 @@ export default function WpStromRechner({ lang = 'de', methodHref }: Props) {
     <div className={rahmen} data-chrome>
       <div className="srg h-1.5" aria-hidden="true" />
       <div className={raster}>
-        <form onSubmit={(e) => e.preventDefault()} className="space-y-5">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+        <form onSubmit={(e) => e.preventDefault()} className="space-y-5 lg:sticky lg:top-20">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4">
             <NumberField id="ws-m" label={tx(lang, 'Wohnfläche', 'Living space')} value={flaeche} onChange={setFlaeche} unit="m²" max={2000} lang={lang} />
             <SelectField id="ws-e" label={tx(lang, 'Effizienzklasse', 'Efficiency class')} value={klasse} onChange={setKlasse} options={klasseOpt(lang)} />
           </div>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4">
             <SelectField id="ws-l" label={tx(lang, 'Bundesland', 'Federal state')} value={land} onChange={setLand} options={landOpt(lang)} />
             <SelectField id="ws-t" label={tx(lang, 'Art der Wärmepumpe', 'Type of heat pump')} value={typ} onChange={wechselTyp} options={[{ value: 'luft', label: tx(lang, 'Luft-Wasser', 'Air to water') }, { value: 'sole', label: tx(lang, 'Erdwärme (Sole)', 'Ground source') }]} />
           </div>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4">
             <NumberField id="ws-j" label={tx(lang, 'Jahresarbeitszahl', 'Seasonal performance factor')} value={jaz} onChange={setJaz} decimals={1} max={6} lang={lang} />
             <SelectField id="ws-st" label={tx(lang, 'Stromtarif', 'Electricity tariff')} value={strom} onChange={setStrom} options={wpStromOpt(lang)} />
           </div>
