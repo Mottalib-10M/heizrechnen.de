@@ -28,8 +28,8 @@ export default function Co2Rechner({ lang = 'de', methodHref, preset = {} }: Pro
   const jahre = [2021, 2022, 2023, 2024, 2025, 2026, 2027];
   const rows: Zeile[] = jahre.map((j) => {
     const p = preisJahr(j);
-    const lbl = p.status === 'fest' ? `${j}: ${p.min} €/t` : p.status === 'korridor' ? tx(lang, `${j}: ${p.min} bis ${p.max} €/t`, `${j}: €${p.min} to €${p.max}/t`) : tx(lang, `${j}: ${p.min} bis ${p.max} €/t (beschlossen, nicht in Kraft)`, `${j}: €${p.min} to €${p.max}/t (passed, not in force)`);
-    return { label: lbl, value: p.min === p.max ? f.eur(co2Kosten(s, menge, p.min)) : `${f.eur(co2Kosten(s, menge, p.min))} ${lang === 'en' ? 'to' : 'bis'} ${f.eur(co2Kosten(s, menge, p.max))}`, muted: p.status === 'beschlossen' };
+    const lbl = p.status === 'fest' ? `${j}: ${p.min} €/t` : tx(lang, `${j}: ${p.min} bis ${p.max} €/t`, `${j}: €${p.min} to €${p.max}/t`);
+    return { label: lbl, value: p.min === p.max ? f.eur(co2Kosten(s, menge, p.min)) : `${f.eur(co2Kosten(s, menge, p.min))} ${lang === 'en' ? 'to' : 'bis'} ${f.eur(co2Kosten(s, menge, p.max))}` };
   });
   const steps = [
     s === 'oel'

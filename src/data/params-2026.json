@@ -272,6 +272,13 @@
         "en": "German Bundestag, 15 October 2026: amendment to the Fuel Emissions Trading Act passed"
       }
     },
+    "bgblBehg": {
+      "url": "https://www.recht.bund.de/bgbl/1/2026/359/VO.html",
+      "label": {
+        "de": "BGBl. 2026 I Nr. 359 vom 02.12.2026: Drittes Gesetz zur Änderung des Brennstoffemissionshandelsgesetzes",
+        "en": "Federal Law Gazette 2026 I No. 359 of 2 December 2026: third amendment to the Fuel Emissions Trading Act"
+      }
+    },
     "brBehg": {
       "url": "https://dserver.bundestag.de/brd/2026/0624-26B.pdf",
       "label": {
@@ -424,7 +431,12 @@
       "nein": 210,
       "enthaltung": 52,
       "drucksache": "21/7869",
-      "_statut": "vom Bundestag beschlossen; Bundesrat 1070. Sitzung 20.11.2026: kein Antrag nach Art. 77 Abs. 2 GG (BR-Drs. 624/26 Beschluss, gelesen 2026-11-22). Ausfertigung und Verkündung im BGBl. ausstehend: noch kein geltendes Recht"
+      "ausfertigung": "2026-11-30",
+      "verkuendet": "2026-12-02",
+      "in_kraft": "2026-12-03",
+      "bgbl": "BGBl. 2026 I Nr. 359",
+      "bgbl_url": "https://www.recht.bund.de/bgbl/1/2026/359/VO.html",
+      "_statut": "verkündet, in Kraft seit 03.12.2026 (Drittes Gesetz zur Änderung des BEHG vom 30.11.2026, BGBl. 2026 I Nr. 359 vom 02.12.2026, Art. 4: Inkrafttreten am Tag nach der Verkündung; gelesen 2026-12-11)"
     },
     "ets2_start": 2028,
     "ets2_verordnung": "(EU) 2026/667",

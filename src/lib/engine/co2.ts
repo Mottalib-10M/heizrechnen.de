@@ -37,12 +37,12 @@ export function aufschlagCent(stoff: Brennstoff, preisJeTonne: number, brutto = 
   return co2Kosten(stoff, 1000, preisJeTonne, brutto) / 10;
 }
 
-/** CO₂-Preis eines Jahres nach geltendem Recht: Festpreis bis 2025, 2026 Korridor (Ergebnis der Versteigerungen). */
-export function preisJahr(jahr: number): { min: number; max: number; status: 'fest' | 'korridor' | 'beschlossen' | 'offen' } {
+/** CO₂-Preis eines Jahres nach geltendem Recht: Festpreis bis 2025, 2026 und 2027 Korridor (BGBl. 2026 I Nr. 359, in Kraft seit 03.12.2026). */
+export function preisJahr(jahr: number): { min: number; max: number; status: 'fest' | 'korridor' | 'offen' } {
   const f = C.preise_fest.find((x) => x.jahr === jahr);
   if (f) return { min: f.preis, max: f.preis, status: 'fest' };
   if (jahr === 2026) return { ...C.korridor_2026, status: 'korridor' };
-  if (jahr === 2027) return { min: C.korridor_2027_beschlossen.min, max: C.korridor_2027_beschlossen.max, status: 'beschlossen' };
+  if (jahr === 2027) return { min: C.korridor_2027_beschlossen.min, max: C.korridor_2027_beschlossen.max, status: 'korridor' };
   return { min: NaN, max: NaN, status: 'offen' };
 }
 

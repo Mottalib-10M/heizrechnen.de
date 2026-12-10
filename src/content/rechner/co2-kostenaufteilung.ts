@@ -56,7 +56,7 @@ ${h.table(['Wohnung', 'kg je m²', 'CO₂-Kosten', 'Vermieter', 'Mieter'], [
   [`Gas saniert, 80 m², ${h.num(6000)} kWh`, h.num(saniert.kgM2, 1), h.eur(saniert.kosten), `${h.pct(saniert.vermieter)} · ${h.eur(saniert.vermieterEuro)}`, h.eur(saniert.mieterEuro)],
   [`Öl, 90 m², ${h.num(1800)} Liter`, h.num(oel.kgM2, 1), h.eur(oel.kosten), `${h.pct(oel.vermieter)} · ${h.eur(oel.vermieterEuro)}`, h.eur(oel.mieterEuro)],
 ], `CO₂-Preis ${h.eur(preis)} je Tonne, mit Mehrwertsteuer`, ['l', 'r', 'r', 'r', 'r'])}
-<p>Die sanierte Wohnung bleibt knapp in der zweiten Stufe, der Vermieter trägt dort fast nichts. In der Ölwohnung ist es umgekehrt: Heizöl verursacht je Kilowattstunde mehr CO₂ als Gas, die Wohnung landet in der obersten Stufe. Wie sich der CO₂-Preis auf den Liter Heizöl umrechnet, zeigt ${h.a('co2-preis-heizoel', 'CO₂-Preis Heizöl')}, die Kosten für den ganzen Haushalt der ${h.a('co2-steuer', 'CO₂-Steuer-Rechner')}. Was die CO₂-Kosten ab 2027 kosten können, steht unter ${h.a('co2-preis-2027', 'CO₂-Preis 2027')}; der Korridor für 2027 ist vom Bundestag beschlossen, aber noch nicht verkündet.</p>
+<p>Die sanierte Wohnung bleibt knapp in der zweiten Stufe, der Vermieter trägt dort fast nichts. In der Ölwohnung ist es umgekehrt: Heizöl verursacht je Kilowattstunde mehr CO₂ als Gas, die Wohnung landet in der obersten Stufe. Wie sich der CO₂-Preis auf den Liter Heizöl umrechnet, zeigt ${h.a('co2-preis-heizoel', 'CO₂-Preis Heizöl')}, die Kosten für den ganzen Haushalt der ${h.a('co2-steuer', 'CO₂-Steuer-Rechner')}. Was die CO₂-Kosten ab 2027 kosten können, steht unter ${h.a('co2-preis-2027', 'CO₂-Preis 2027')}; der Korridor für 2027 ist gesetzlich festgelegt (BGBl. 2026 I Nr. 359, in Kraft seit 3. Dezember 2026).</p>
 <!--mini:co2jahr-->
 
 <h2>Sonderfälle im Rechner</h2>
@@ -91,7 +91,7 @@ ${h.table(['Flat', 'kg per m²', 'CO₂ cost', 'Landlord', 'Tenant'], [
   [`Gas, renovated, 80 m², ${h.num(6000)} kWh`, h.num(saniert.kgM2, 1), h.eur(saniert.kosten), `${h.pct(saniert.vermieter)} · ${h.eur(saniert.vermieterEuro)}`, h.eur(saniert.mieterEuro)],
   [`Oil, 90 m², ${h.num(1800)} litres`, h.num(oel.kgM2, 1), h.eur(oel.kosten), `${h.pct(oel.vermieter)} · ${h.eur(oel.vermieterEuro)}`, h.eur(oel.mieterEuro)],
 ], `CO₂ price ${h.eur(preis)} per tonne, including VAT`, ['l', 'r', 'r', 'r', 'r'])}
-<p>The renovated flat stays just inside the second tier, so the landlord pays almost nothing. The oil flat is the opposite: heating oil emits more CO₂ per kilowatt hour than gas and lands in the top tier. How the CO₂ price translates into each litre of oil is under ${h.a('co2-preis-heizoel', 'CO₂ price on heating oil')}, the cost for a whole household in the ${h.a('co2-steuer', 'CO₂ tax calculator')}. What CO₂ may cost from 2027 is under ${h.a('co2-preis-2027', 'CO₂ price 2027')}; the 2027 corridor has passed the Bundestag but has not yet been promulgated.</p>
+<p>The renovated flat stays just inside the second tier, so the landlord pays almost nothing. The oil flat is the opposite: heating oil emits more CO₂ per kilowatt hour than gas and lands in the top tier. How the CO₂ price translates into each litre of oil is under ${h.a('co2-preis-heizoel', 'CO₂ price on heating oil')}, the cost for a whole household in the ${h.a('co2-steuer', 'CO₂ tax calculator')}. What CO₂ may cost from 2027 is under ${h.a('co2-preis-2027', 'CO₂ price 2027')}; the 2027 corridor is set by law (BGBl. 2026 I Nr. 359, in force since 3 December 2026).</p>
 <!--mini:co2jahr-->
 
 <h2>Special cases in the calculator</h2>

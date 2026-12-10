@@ -100,7 +100,7 @@ const C = P.co2;
           <li>{de ? `Grundförderung ${pc(F.grund)}, Klimabonus ${pc(F.kgb_stufen[0].satz)}, Einkommensbonus bis ${pc(F.einkommen_stufen[0].bonus)}` : `Basic grant ${pc(F.grund)}, climate bonus ${pc(F.kgb_stufen[0].satz)}, income bonus up to ${pc(F.einkommen_stufen[0].bonus)}`}</li>
           <li>{de ? `Deckel ${pc(F.deckel_standard)}, bis ${$(F.deckel_niedrig_zve)} Einkommen ${pc(F.deckel_niedrig)}` : `Ceiling ${pc(F.deckel_standard)}, ${pc(F.deckel_niedrig)} up to ${$(F.deckel_niedrig_zve)} income`}</li>
           <li>{de ? 'Keine 65-Prozent-Regel, keine Austauschpflicht nach 30 Jahren' : 'No 65 percent rule, no duty to replace after 30 years'}</li>
-          <li>{de ? `CO₂-Preis 2026: ${C.korridor_2026.min} bis ${C.korridor_2026.max} € je Tonne` : `CO₂ price 2026: €${C.korridor_2026.min} to €${C.korridor_2026.max} per tonne`}</li>
+          <li>{de ? `CO₂-Preis 2026 und 2027: ${C.korridor_2026.min} bis ${C.korridor_2026.max} € je Tonne (2027: ${C.korridor_2027_beschlossen.bgbl}, in Kraft seit ${dt(C.korridor_2027_beschlossen.in_kraft)})` : `CO₂ price 2026 and 2027: €${C.korridor_2026.min} to €${C.korridor_2026.max} per tonne (2027: ${C.korridor_2027_beschlossen.bgbl}, in force since ${dt(C.korridor_2027_beschlossen.in_kraft)})`}</li>
         </ul>
       </article>
       <article class="rounded-lg border border-navy-300 bg-white p-4">
@@ -108,7 +108,6 @@ const C = P.co2;
         <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-navy-800">
           <li>{de ? `Klimabonus ${pc(F.kgb_stufen[1].satz)} ab 01.02.2027, ${pc(F.kgb_stufen[2].satz)} ab 01.08.2027, ${pc(F.kgb_stufen[3].satz)} ab 01.02.2028` : `Climate bonus ${pc(F.kgb_stufen[1].satz)} from 1 Feb 2027, ${pc(F.kgb_stufen[2].satz)} from 1 Aug 2027, ${pc(F.kgb_stufen[3].satz)} from 1 Feb 2028`}</li>
           <li>{de ? `Bioanteil neuer Gas- und Ölheizungen ab 2029: ${pc(P.gesetz.biotreppe[0].anteil)}` : `Bio share for new gas and oil boilers from 2029: ${pc(P.gesetz.biotreppe[0].anteil)}`}</li>
-          <li>{de ? `CO₂-Korridor 2027 vom Bundestag beschlossen (${dt(C.korridor_2027_beschlossen.bundestag)}), noch nicht verkündet` : `2027 CO₂ corridor passed by the Bundestag (${dt(C.korridor_2027_beschlossen.bundestag)}), not yet promulgated`}</li>
         </ul>
       </article>
       <article class="rounded-lg border border-amber-300 bg-amber-50 p-4">

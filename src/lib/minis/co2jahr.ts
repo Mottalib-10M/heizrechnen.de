@@ -15,7 +15,7 @@ export default (l: L): MiniSpec => ({
     const s = STOFF[v.s === 1 ? 1 : 0], q = Math.max(v.q, 0);
     const a = preisJahr(2026), b = preisJahr(2027);
     return {
-      head: [T(l, '2027, beschlossen, nicht in Kraft', '2027, passed, not in force'), `${eur(co2Kosten(s, q, b.min), l)} ${T(l, 'bis', 'to')} ${eur(co2Kosten(s, q, b.max), l)}`],
+      head: [T(l, `2027 (${b.min} bis ${b.max} €/t, in Kraft)`, `2027 (€${b.min} to €${b.max}/t, in force)`), `${eur(co2Kosten(s, q, b.min), l)} ${T(l, 'bis', 'to')} ${eur(co2Kosten(s, q, b.max), l)}`],
       rows: [[`2026 (${a.min} ${T(l, 'bis', 'to')} ${a.max} €/t)`, `${eur(co2Kosten(s, q, a.min), l)} ${T(l, 'bis', 'to')} ${eur(co2Kosten(s, q, a.max), l)}`], [T(l, `Ihr Szenario 2028 (${v.p} €/t)`, `Your 2028 scenario (€${v.p}/t)`), eur(co2Kosten(s, q, v.p), l)]],
       note: T(l, 'Mit Mehrwertsteuer. Für 2028 gibt es keinen festen Preis: Der Wert ist Ihre Annahme.', 'VAT included. There is no fixed price for 2028: the value is your assumption.'),
     };

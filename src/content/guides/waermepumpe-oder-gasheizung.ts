@@ -36,7 +36,7 @@ export default defineGuide({
   mini: 'wpgas',
   miniHref: 'waermepumpe-rechner',
   related: ['gasheizung-verbot', 'waermepumpe-rechner', 'waermepumpe-foerderung', 'co2-preis-2027', 'co2-kostenaufteilung', 'gaspreis'],
-  sources: ['gmodg43', 'gmodgBgbl', 'co2kostaufg', 'behg10', 'btBehg', 'ets2', 'iseWpqs', 'begem2026', 'ebev', 'destatisPreise'],
+  sources: ['gmodg43', 'gmodgBgbl', 'co2kostaufg', 'behg10', 'bgblBehg', 'ets2', 'iseWpqs', 'begem2026', 'ebev', 'destatisPreise'],
   de: {
     slug: 'waermepumpe-oder-gasheizung',
     nav: 'Wärmepumpe oder Gasheizung',
@@ -67,7 +67,7 @@ ${h.table(['Heizung', 'Energie im Jahr', 'Kosten im Jahr', 'CO₂ im Jahr'], [
 <p>Bei gleichbleibenden Preisen spielt die Luft-Wärmepumpe in zehn Jahren ${h.eur(spar * 10)} gegenüber der Gasheizung ein. Ist sie nach Abzug des Zuschusses um weniger als diesen Betrag teurer als eine neue Gasheizung, rechnet sie sich in diesem Zeitraum. Ihre eigenen Zahlen setzt der ${h.a('waermepumpe-rechner', 'Wärmepumpe Rechner')} ein.</p>
 
 <h2>Der CO₂-Preis: Korridor 2026, danach offen</h2>
-<p>Auf jede kWh Gas wird ein CO₂-Preis erhoben. Für 2026 gilt nach ${h.src('behg10', '§ 10 BEHG')} ein Korridor von ${h.eur(C.korridor_2026.min)} bis ${h.eur(C.korridor_2026.max)} je Tonne, die Versteigerungen lagen im Schnitt bei ${h.eur(C.auktion_2026_durchschnitt)}. Das entspricht rund ${h.num(aufschlagCent('gas', C.auktion_2026_durchschnitt), 2)} ct je kWh mit Mehrwertsteuer. Für 2027 hat der ${h.src('btBehg', 'Bundestag am 15. Oktober 2026')} denselben Korridor beschlossen; das Gesetz ist aber noch nicht verkündet. Ab ${C.ets2_start} soll der ${h.src('ets2', 'europäische Emissionshandel für Gebäude')} gelten, ohne festen Preis. Wie sich der Preis dann entwickelt, weiß niemand. Die folgenden Werte sind Szenarien, keine Prognose:</p>
+<p>Auf jede kWh Gas wird ein CO₂-Preis erhoben. Für 2026 gilt nach ${h.src('behg10', '§ 10 BEHG')} ein Korridor von ${h.eur(C.korridor_2026.min)} bis ${h.eur(C.korridor_2026.max)} je Tonne, die Versteigerungen lagen im Schnitt bei ${h.eur(C.auktion_2026_durchschnitt)}. Das entspricht rund ${h.num(aufschlagCent('gas', C.auktion_2026_durchschnitt), 2)} ct je kWh mit Mehrwertsteuer. Für 2027 gilt derselbe Korridor, festgelegt durch das ${h.src('bgblBehg', 'Dritte Gesetz zur Änderung des BEHG')} (BGBl. 2026 I Nr. 359, in Kraft seit 3. Dezember 2026). Ab ${C.ets2_start} soll der ${h.src('ets2', 'europäische Emissionshandel für Gebäude')} gelten, ohne festen Preis. Wie sich der Preis dann entwickelt, weiß niemand. Die folgenden Werte sind Szenarien, keine Prognose:</p>
 ${h.table(['CO₂-Preis je Tonne', 'Mehrkosten Gas im Jahr'], szen.map((x) => [h.eur(x.p), h.eur(x.mehr)]), `gegenüber ${h.eur(C.auktion_2026_durchschnitt)}, ${h.num(gasKwh)} kWh Gas, mit Mehrwertsteuer`, ['r', 'r'])}
 <p>Die Wärmepumpe trägt diesen Aufschlag nicht, ihr Risiko liegt beim Strompreis. Den Stand der Diskussion um 2027 und 2028 fasst ${h.a('co2-preis-2027', 'CO₂-Preis 2027')} zusammen.</p>
 
@@ -113,7 +113,7 @@ ${h.table(['System', 'Energy a year', 'Cost a year', 'CO₂ a year'], [
 <p>At constant prices, the air-source heat pump earns back ${h.eur(spar * 10)} against the gas boiler over ten years. If, after the grant, it costs less than that amount more than a new gas boiler, it pays for itself within that time. The ${h.a('waermepumpe-rechner', 'heat pump cost calculator')} uses your own figures.</p>
 
 <h2>The CO₂ price: a corridor in 2026, open afterwards</h2>
-<p>Every kWh of gas carries a CO₂ price. For 2026, ${h.src('behg10', 'section 10 of the Fuel Emissions Trading Act')} sets a corridor of ${h.eur(C.korridor_2026.min)} to ${h.eur(C.korridor_2026.max)} per tonne, and auctions averaged ${h.eur(C.auktion_2026_durchschnitt)}. That is about ${h.num(aufschlagCent('gas', C.auktion_2026_durchschnitt), 2)} ct per kWh including VAT. For 2027 the ${h.src('btBehg', 'Bundestag voted on 15 October 2026')} for the same corridor; the law has not yet been promulgated. From ${C.ets2_start}, the ${h.src('ets2', 'EU emissions trading for buildings')} is due to apply, without a fixed price. Nobody knows how the price will move then. The values below are scenarios, not a forecast:</p>
+<p>Every kWh of gas carries a CO₂ price. For 2026, ${h.src('behg10', 'section 10 of the Fuel Emissions Trading Act')} sets a corridor of ${h.eur(C.korridor_2026.min)} to ${h.eur(C.korridor_2026.max)} per tonne, and auctions averaged ${h.eur(C.auktion_2026_durchschnitt)}. That is about ${h.num(aufschlagCent('gas', C.auktion_2026_durchschnitt), 2)} ct per kWh including VAT. For 2027 the same corridor applies under the ${h.src('bgblBehg', 'third amendment to the BEHG')} (BGBl. 2026 I Nr. 359, in force since 3 December 2026). From ${C.ets2_start}, the ${h.src('ets2', 'EU emissions trading for buildings')} is due to apply, without a fixed price. Nobody knows how the price will move then. The values below are scenarios, not a forecast:</p>
 ${h.table(['CO₂ price per tonne', 'Extra cost of gas a year'], szen.map((x) => [h.eur(x.p), h.eur(x.mehr)]), `compared with ${h.eur(C.auktion_2026_durchschnitt)}, ${h.num(gasKwh)} kWh of gas, VAT included`, ['r', 'r'])}
 <p>The heat pump carries no such surcharge; its risk lies in the electricity price. The state of play for 2027 and 2028 is summed up under ${h.a('co2-preis-2027', 'CO₂ price 2027')}.</p>
 

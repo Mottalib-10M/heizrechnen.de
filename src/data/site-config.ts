@@ -9,7 +9,8 @@ export const CURRENCY = 'EUR';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-10-19';
+/** Date du dernier commit qui touche le contenu, écrite par scripts/date-maj.mjs (prebuild, MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"de": "Herausgeber von Rechnern zum Heizungstausch: Zuschuss nach Antragsdatum und Einkommen, Heizkosten je Bundesland, CO₂-Kosten und Aufteilung", "en": "Publisher of calculators for replacing a heating system in Germany: grant by application date and income, running costs by state, CO₂ costs and their split"};
 export const AUTHOR_DESC: Record<string, string> = {"de": "Radif Partners rechnet den Heizungstausch so nach, wie die Förderrichtlinie und das Merkblatt der Förderbank ihn regeln: Antragsdatum, Haushaltseinkommen, Wohneinheiten, Art der neuen Heizung. Dazu kommen Gradtagzahlen des Deutschen Wetterdienstes je Bundesland, Energiepreise des Statistischen Bundesamts und der CO₂-Preis nach dem Brennstoffemissionshandelsgesetz. Wir verkaufen keine Heizungen und vermitteln keine Angebote.", "en": "Radif Partners works through a heating replacement the way the federal funding guideline and the promotional bank's information sheet define it: application date, household income, number of homes and the type of new system. On top come the German Weather Service's heating degree days per state, household energy prices from the Federal Statistical Office and the CO₂ price set by the Fuel Emissions Trading Act. We sell no heating systems and pass on no enquiries."};

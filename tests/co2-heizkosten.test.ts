@@ -15,7 +15,7 @@ describe('CO₂-Faktoren', () => {
   it('Preisstatus je Jahr', () => {
     expect(preisJahr(2025)).toMatchObject({ min: 55, status: 'fest' });
     expect(preisJahr(2026)).toMatchObject({ min: 55, max: 65, status: 'korridor' });
-    expect(preisJahr(2027).status).toBe('beschlossen');
+    expect(preisJahr(2027)).toMatchObject({ min: 55, max: 65, status: 'korridor' });
     expect(preisJahr(2028).status).toBe('offen');
   });
 });
