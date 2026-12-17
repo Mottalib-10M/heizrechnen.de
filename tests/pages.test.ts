@@ -81,7 +81,8 @@ for (const p of pages) {
         const x = p[l];
         expect(x.title.length, x.title).toBeGreaterThanOrEqual(50); expect(x.title.length, x.title).toBeLessThanOrEqual(60);
         expect(x.description.length, x.description).toBeGreaterThanOrEqual(150); expect(x.description.length, x.description).toBeLessThanOrEqual(160);
-        expect(x.title).toMatch(/2026/); expect(x.description).toMatch(/2026/);
+        // Millésime au titre : 2026, ou 2027 pour les pages de l'année suivante (campagne 2027).
+        expect(x.title).toMatch(/202[67]/); expect(x.description).toMatch(/202[67]/);
         for (const s of [x.title, x.description, x.h1, x.intro, x.resume]) expect(s).not.toMatch(/—/);
       });
       it(`${l} : bloc citable ≥ 120 mots, FAQ 4 à 8 questions de 40 à 90 mots`, () => {
